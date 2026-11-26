@@ -8,7 +8,8 @@ Rust disk cleaner (Linux + Windows). `src/lib.rs` is the reusable engine (for a 
 - Format: `cargo fmt` (`rustfmt.toml`: max_width 140)
 - Lint: `cargo clippy --offline --all-targets -- -D warnings`
 - Windows check: `cargo clippy --offline --target x86_64-pc-windows-gnu --all-targets -- -D warnings`
-- CI (`.github/workflows/ci.yml`) runs fmt, clippy and tests on Linux and Windows; pushing a `v*` tag builds release binaries.
+- CI (`.github/workflows/ci.yml`) runs fmt, clippy and tests on Linux and Windows; pushing a `v*` tag builds the static Linux (musl) and Windows binaries, creates the GitHub release with `SHA256SUMS`, and publishes to crates.io when the `CARGO_REGISTRY_TOKEN` secret is set.
+- Releasing: bump `version` in `Cargo.toml`, commit, `git tag -a vX.Y.Z -m ...`, `git push --follow-tags`.
 - Read-only smoke test: `cargo run --offline -- scan --details`
 
 ## Layout
